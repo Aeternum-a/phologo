@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phologo Dental Services — Healthy Smiles, Trusted Care</title>
+<meta name="description" content="Phologo Dental Services — affordable, professional dental care across Gauteng, Limpopo and Mpumalanga. Crowns, implants, root canals, dentures and more. Walk-ins welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<style>
+  :root{
+    --navy:#0E2A4D;
+    --navy-deep:#081B30;
+    --gold:#C6A24D;
+    --gold-deep:#9C7D34;
+    --gold-bright:#E9C978;
+    --whatsapp:#25D366;
+    --whatsapp-deep:#1DA851;
+    --paper:#F6F7FA;
+    --card:#FFFFFF;
+    --ink:#101B2D;
+    --ink-soft:#57647C;
+    --line: rgba(14,42,77,0.13);
+    --line-soft: rgba(14,42,77,0.08);
+    --shadow: 0 24px 50px -28px rgba(8,27,48,0.45);
+    --radius: 18px;
+    --display: "Sora", ui-sans-serif, system-ui, sans-serif;
+    --body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{ margin:0; font-family:var(--body); color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; line-height:1.55; }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  :focus-visible{ outline:3px solid var(--gold); outline-offset:3px; border-radius:4px; }
+
+  .skip-link{ position:absolute; left:-999px; top:auto; background:var(--navy); color:#fff; padding:10px 16px; border-radius:8px; z-index:200; }
+  .skip-link:focus{ left:16px; top:16px; }
+
+  .wrap{ width:100%; max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold-deep); display:inline-flex; align-items:center; gap:8px; font-weight:600; margin:0 0 14px;
+  }
+  .eyebrow::before{ content:""; width:18px; height:2px; background:var(--gold); display:inline-block; }
+  .eyebrow.on-dark{ color:var(--gold-bright); }
+  .eyebrow.on-dark::before{ background:var(--gold-bright); }
+
+  h1,h2,h3{ font-family:var(--display); font-weight:700; line-height:1.12; margin:0; letter-spacing:-0.01em; }
+  h2{ font-size:clamp(26px,3.6vw,38px); }
+  h3{ font-size:18px; }
+  p{ margin:0; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-family:var(--body); font-weight:700; font-size:15px;
+    padding:14px 24px; border-radius:10px; border:2px solid transparent;
+    cursor:pointer; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn svg{ width:18px; height:18px; flex-shrink:0; }
+  .btn-whatsapp{ background:var(--whatsapp); color:#fff; box-shadow:0 12px 22px -10px rgba(37,211,102,0.55); }
+  .btn-whatsapp:hover{ background:var(--whatsapp-deep); transform:translateY(-1px); }
+  .btn-primary{ background:var(--navy); color:#fff; }
+  .btn-primary:hover{ background:#0a2039; transform:translateY(-1px); }
+  .btn-ghost{ background:transparent; border-color:var(--navy); color:var(--navy); }
+  .btn-ghost:hover{ background:var(--navy); color:#fff; }
+  .btn-ghost.on-dark{ border-color:rgba(255,255,255,0.5); color:#fff; }
+  .btn-ghost.on-dark:hover{ background:#fff; color:var(--navy); border-color:#fff; }
+  .btn-sm{ padding:10px 18px; font-size:13.5px; }
+
+  /* ---------- Header ---------- */
+  header{ position:sticky; top:0; z-index:100; background:rgba(246,247,250,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:12px 0; gap:20px; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); flex-shrink:0; }
+  .brand img{ width:40px; height:auto; }
+  .brand-word{ display:flex; flex-direction:column; line-height:1.05; }
+  .brand-word b{ font-family:var(--display); font-size:18px; font-weight:700; color:var(--navy); }
+  .brand-word span{ font-family:var(--mono); font-size:9px; letter-spacing:0.14em; color:var(--ink-soft); }
+
+  .nav-links{ display:flex; align-items:center; gap:26px; list-style:none; margin:0; padding:0; }
+  .nav-links a{ text-decoration:none; font-size:14.5px; font-weight:600; color:var(--ink); position:relative; }
+  .nav-links a::after{ content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--gold); transform:scaleX(0); transition:transform .18s ease; }
+  .nav-links a:hover::after{ transform:scaleX(1); }
+
+  .nav-actions{ display:flex; align-items:center; gap:14px; flex-shrink:0; }
+  .menu-btn{ display:none; background:none; border:2px solid var(--navy); border-radius:10px; padding:8px 10px; cursor:pointer; }
+  .menu-btn span{ display:block; width:20px; height:2px; background:var(--navy); margin:4px 0; }
+
+  /* ---------- Hero ---------- */
+  .hero{ background:linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%); color:#fff; padding:68px 0 0; overflow:hidden; position:relative; }
+  .hero::before{
+    content:""; position:absolute; inset:0; opacity:0.5; pointer-events:none;
+    background: radial-gradient(circle at 85% 10%, rgba(198,162,77,0.28), transparent 45%), radial-gradient(circle at 10% 90%, rgba(198,162,77,0.14), transparent 40%);
+  }
+  .hero-inner{ position:relative; text-align:center; max-width:760px; margin:0 auto; padding-bottom:56px; }
+  .hero h1{ font-size:clamp(34px,5.2vw,54px); color:#fff; }
+  .hero h1 span{ color:var(--gold-bright); }
+  .hero-sub{ margin:20px auto 0; font-size:17.5px; color:rgba(255,255,255,0.75); max-width:52ch; }
+  .hero-cta{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+  .hero-meta{ margin-top:26px; display:flex; gap:22px; justify-content:center; flex-wrap:wrap; }
+  .hero-meta span{ font-family:var(--mono); font-size:12.5px; color:rgba(255,255,255,0.6); letter-spacing:0.04em; }
+  .hero-meta b{ color:var(--gold-bright); }
+
+  /* trust icon strip inside hero */
+  .trust-strip{ position:relative; background:rgba(255,255,255,0.06); border-top:1px solid rgba(255,255,255,0.12); }
+  .trust-grid{ display:grid; grid-template-columns:repeat(5,1fr); }
+  .trust-item{ display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; padding:24px 10px; border-right:1px solid rgba(255,255,255,0.1); }
+  .trust-item:last-child{ border-right:none; }
+  .trust-item svg{ width:26px; height:26px; stroke:var(--gold-bright); }
+  .trust-item span{ font-size:12.5px; font-weight:600; color:rgba(255,255,255,0.85); line-height:1.3; }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:84px 0; }
+  .section-head{ max-width:640px; margin-bottom:44px; }
+  .section-head p{ color:var(--ink-soft); font-size:16.5px; margin-top:12px; }
+  .center{ text-align:center; margin-left:auto; margin-right:auto; }
+
+  /* ---------- Services ---------- */
+  .services-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .service-card{ background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:24px 22px; transition:transform .2s ease, box-shadow .2s ease; }
+  .service-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .service-icon{ width:42px; height:42px; border-radius:11px; background:var(--paper); display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+  .service-icon svg{ width:22px; height:22px; stroke:var(--navy); }
+  .service-card h3{ margin-bottom:6px; font-size:15.5px; }
+  .service-card p{ color:var(--ink-soft); font-size:13.5px; }
+
+  /* ---------- Real results ---------- */
+  .results{ background:var(--card); }
+  .results-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:center; }
+  .results-photo{ border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  .results-copy .eyebrow{ margin-bottom:10px; }
+  .results-copy p{ color:var(--ink-soft); font-size:16px; margin-bottom:14px; max-width:50ch; }
+  .results-note{ font-size:13px; color:var(--ink-soft); font-style:italic; margin-top:18px; }
+
+  /* ---------- Price list ---------- */
+  .pricing{ background:var(--paper); }
+  .price-groups{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .price-card{ background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:26px 26px 8px; }
+  .price-card h3{ margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .price-card h3 svg{ width:18px; height:18px; stroke:var(--gold-deep); }
+  .price-row{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:11px 0; border-bottom:1px dashed var(--line); font-size:14.5px; }
+  .price-row:last-child{ border-bottom:none; }
+  .price-row .label{ color:var(--ink); }
+  .price-row .amount{ font-family:var(--mono); font-weight:600; color:var(--navy); white-space:nowrap; }
+  .price-disclaimer{ margin-top:28px; font-size:13px; color:var(--ink-soft); text-align:center; }
+
+  /* Gold & grillz */
+  .grillz-band{ background:var(--navy-deep); color:#fff; }
+  .grillz-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .grillz-photo{ border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  .grillz-copy h2{ color:#fff; margin-bottom:14px; }
+  .grillz-copy p{ color:rgba(255,255,255,0.7); font-size:16px; margin-bottom:20px; max-width:48ch; }
+  .grillz-price-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; margin-bottom:26px; }
+  .grillz-price-row{ display:flex; justify-content:space-between; font-size:14.5px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.12); }
+  .grillz-price-row .amount{ font-family:var(--mono); color:var(--gold-bright); font-weight:600; }
+
+  /* ---------- Branches ---------- */
+  .branches{ background:var(--card); }
+  .province-tabs{ display:flex; gap:10px; margin-bottom:32px; flex-wrap:wrap; }
+  .province-tab{ font-family:var(--body); font-weight:700; font-size:14px; padding:11px 20px; border-radius:100px; border:2px solid var(--line); background:transparent; color:var(--ink-soft); cursor:pointer; transition:all .15s ease; }
+  .province-tab.active{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .branch-panel{ display:none; }
+  .branch-panel.active{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .branch-card{ border:1px solid var(--line-soft); border-radius:14px; padding:20px; background:var(--paper); }
+  .branch-card h4{ font-family:var(--display); font-size:15.5px; font-weight:700; margin:0 0 8px; color:var(--navy); }
+  .branch-card p{ font-size:13.5px; color:var(--ink-soft); margin-bottom:10px; min-height:34px; }
+  .branch-card a{ display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:13px; font-weight:600; color:var(--whatsapp-deep); text-decoration:none; }
+  .branch-card a svg{ width:14px; height:14px; }
+  .branch-count{ font-family:var(--mono); font-size:13px; color:var(--ink-soft); margin-top:6px; }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{ background:linear-gradient(120deg, var(--navy) 0%, var(--navy-deep) 100%); color:#fff; text-align:center; position:relative; overflow:hidden; }
+  .cta-band::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%, rgba(198,162,77,0.25), transparent 55%); }
+  .cta-band .wrap{ position:relative; }
+  .cta-band h2{ color:#fff; margin-bottom:12px; }
+  .cta-band p{ color:rgba(255,255,255,0.7); font-size:16.5px; max-width:44ch; margin:0 auto 30px; }
+  .cta-actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--navy-deep); color:rgba(255,255,255,0.7); padding:56px 0 24px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:44px; }
+  .footer-brand .brand-word b{ color:#fff; }
+  .footer-brand .brand-word span{ color:rgba(255,255,255,0.5); }
+  .footer-brand p{ color:rgba(255,255,255,0.55); font-size:14px; max-width:32ch; margin-top:14px; }
+  .footer-social{ display:flex; gap:10px; margin-top:18px; }
+  .footer-social a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; text-decoration:none; transition:background .15s ease; }
+  .footer-social a:hover{ background:var(--gold); border-color:var(--gold); }
+  .footer-social svg{ width:16px; height:16px; stroke:#fff; }
+  .footer-col h4{ font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:16px; font-weight:600; }
+  .footer-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:11px; }
+  .footer-col a{ text-decoration:none; font-size:14px; color:rgba(255,255,255,0.75); }
+  .footer-col a:hover{ color:var(--gold-bright); }
+  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:24px; border-top:1px solid rgba(255,255,255,0.12); flex-wrap:wrap; gap:10px; }
+  .footer-bottom p{ font-size:12.5px; color:rgba(255,255,255,0.45); }
+
+  /* ---------- Sticky mobile CTA ---------- */
+  .mobile-cta-bar{ display:none; }
+  @media (max-width:640px){
+    .mobile-cta-bar{
+      display:flex; position:fixed; left:0; right:0; bottom:0; z-index:150;
+      background:var(--navy-deep); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); gap:10px;
+    }
+    .mobile-cta-bar .btn{ flex:1; padding:13px 10px; font-size:14px; }
+    body{ padding-bottom:74px; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .nav-links{ display:none; }
+    .menu-btn{ display:block; }
+    .services-grid{ grid-template-columns:repeat(2,1fr); }
+    .results-grid{ grid-template-columns:1fr; gap:36px; }
+    .price-groups{ grid-template-columns:1fr; }
+    .grillz-grid{ grid-template-columns:1fr; gap:32px; }
+    .branch-panel.active{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .trust-grid{ grid-template-columns:repeat(3,1fr); }
+    .trust-item:nth-child(3){ border-right:none; }
+  }
+  @media (max-width:640px){
+    section{ padding:60px 0; }
+    .services-grid{ grid-template-columns:1fr; }
+    .grillz-price-list{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; gap:30px; }
+    .trust-grid{ grid-template-columns:repeat(2,1fr); }
+    .trust-item:nth-child(2n){ border-right:none; }
+    .hero-inner{ padding-bottom:40px; }
+  }
+
+  /* Mobile drawer */
+  .drawer{ position:fixed; inset:0; background:var(--navy-deep); color:#fff; z-index:200; display:flex; flex-direction:column; padding:24px; transform:translateX(100%); transition:transform .3s ease; }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:40px; }
+  .drawer-close{ background:none; border:2px solid rgba(255,255,255,0.4); border-radius:10px; width:38px; height:38px; color:#fff; font-size:18px; cursor:pointer; }
+  .drawer ul{ list-style:none; margin:0; padding:0; display:grid; gap:26px; }
+  .drawer a{ text-decoration:none; color:#fff; font-family:var(--display); font-size:24px; font-weight:700; }
+  .drawer .btn{ margin-top:36px; }
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/logo.png" alt="Phologo Dental Services logo">
+      <span class="brand-word"><b>Phologo</b><span>DENTAL SERVICES</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Price List</a></li>
+      <li><a href="#branches">Branches</a></li>
+      <li><a href="#grillz">Gold &amp; Grillz</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-whatsapp btn-sm" href="https://wa.me/27823900130" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2z"/></svg>
+        WhatsApp
+      </a>
+      <button class="menu-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <span class="brand-word" style="color:#fff"><b style="color:#fff">Phologo</b><span style="color:rgba(255,255,255,.6)">DENTAL SERVICES</span></span>
+    <button class="drawer-close" id="menuClose" aria-label="Close menu">&times;</button>
+  </div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Price List</a></li>
+    <li><a href="#branches">Branches</a></li>
+    <li><a href="#grillz">Gold &amp; Grillz</a></li>
+  </ul>
+  <a class="btn btn-whatsapp" href="https://wa.me/27823900130" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top" style="padding-top:0;">
+    <div class="wrap hero-inner" style="padding-top:68px;">
+      <p class="eyebrow on-dark center">Phologo Dental Services</p>
+      <h1>Affordable, professional dental care for <span>the whole family.</span></h1>
+      <p class="hero-sub">Crowns, implants, root canals, dentures, extractions and more &mdash; walk-ins welcome at any of our branches across Gauteng, Limpopo and Mpumalanga.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/27823900130" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="#pricing" class="btn btn-ghost on-dark">View price list</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>13</b> branches</span>
+        <span><b>3</b> provinces</span>
+        <span><b>Walk-ins</b> welcome</span>
+        <span>Call or WhatsApp <b>082 390 0130</b></span>
+      </div>
+    </div>
+    <div class="trust-strip">
+      <div class="wrap">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M20 8v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8m16 0-8 5-8-5m16 0-2-3H6L4 8"/></svg>
+            <span>Walk-ins<br>welcome</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Affordable<br>quality care</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.5 5 5.3"/></svg>
+            <span>Friendly<br>staff</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="13" width="9" height="7" rx="1.5"/><path d="M6.5 13V9a2.5 2.5 0 0 1 5 0M17 4v6M14.5 7h5"/></svg>
+            <span>Modern<br>equipment</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path d="M9.5 10.2c0-1 .8-1.7 1.7-1.7s1.5.6 1.5 1.4c0 1.6-3.2 1.9-3.2 4"/><circle cx="12" cy="15.3" r=".4" fill="currentColor" stroke="none"/></svg>
+            <span>Your smile,<br>our priority</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we treat</p>
+        <h2>From routine cleaning to full mouth restoration.</h2>
+        <p>Every branch offers the same core range of treatments &mdash; here's what we cover.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="7" height="10" rx="1.5"/><rect x="14" y="8" width="7" height="10" rx="1.5"/><path d="M10 12h4"/></svg></div>
+          <h3>Crowns &amp; bridges</h3>
+          <p>Restore damaged or weakened teeth with a natural-looking, lasting fix.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-4Z"/><path d="M9.5 12.5h5M12 10v5"/></svg></div>
+          <h3>Dental implants</h3>
+          <p>A permanent replacement for a missing tooth, built to feel and last.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>Root canal treatment</h3>
+          <p>Save a badly infected or painful tooth instead of losing it.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3>Extractions</h3>
+          <p>Routine and surgical extractions, including for children 12 and under.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 0-4 1.6-5.5 1.6C4.8 4.6 4 6 4 8.2c0 3.8 1.6 6.5 2.4 9 .5 1.6 1 3.3 2.3 3.3 1.4 0 1.5-1.8 1.7-3 .2-1.1.5-1.8 1.6-1.8s1.4.7 1.6 1.8c.2 1.2.3 3 1.7 3 1.3 0 1.8-1.7 2.3-3.3.8-2.5 2.4-5.2 2.4-9 0-2.2-.8-3.6-2.5-3.6C16 4.6 14.5 3 12 3Z"/></svg></div>
+          <h3>Tooth fillings</h3>
+          <p>Cavities, chips and old fillings replaced before they become bigger problems.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4M16 3v4M4 9h16M6 9v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9"/></svg></div>
+          <h3>Dentures</h3>
+          <p>Partial and full dentures, plus repairs if something breaks or wears out.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 16 0" /><path d="M4 12v3a2 2 0 0 0 2 2h1v-5H4Zm16 0v3a2 2 0 0 1-2 2h-1v-5h3Z"/></svg></div>
+          <h3>Scale &amp; polishing</h3>
+          <p>A thorough professional clean to keep the everyday things simple.</p>
+        </div>
+        <div class="service-card" style="background:var(--navy); border:none; display:flex; flex-direction:column; justify-content:center;">
+          <h3 style="color:#fff; margin-bottom:6px;">Not sure what you need?</h3>
+          <p style="color:rgba(255,255,255,0.65); font-size:13.5px; margin-bottom:16px;">Message us and we'll point you to the right treatment.</p>
+          <a href="https://wa.me/27823900130" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="width:fit-content;">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL RESULTS -->
+  <section class="results">
+    <div class="wrap results-grid">
+      <div class="results-photo">
+        <img src="assets/ortho-case.webp" alt="Orthodontic patient before treatment and partway through treatment with braces fitted">
+      </div>
+      <div class="results-copy">
+        <p class="eyebrow">Real patient care</p>
+        <h2>Straightening smiles, one adjustment at a time.</h2>
+        <p>This is a real Phologo patient &mdash; the top photo shows their smile before treatment, the bottom shows braces fitted and progressing. Orthodontic treatment takes time, and we're with you for every adjustment along the way.</p>
+        <a href="https://wa.me/27823900130" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Ask about orthodontics</a>
+        <p class="results-note">Shared with patient permission. Individual results and treatment time vary.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE LIST -->
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">No surprises</p>
+        <h2>Our price list.</h2>
+        <p>Straightforward pricing so you know what to expect before you sit down.</p>
+      </div>
+      <div class="price-groups">
+
+        <div class="price-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="7" height="10" rx="1.5"/><rect x="14" y="8" width="7" height="10" rx="1.5"/></svg> Crowns &amp; bridges</h3>
+          <div class="price-row"><span class="label">Crown</span><span class="amount">R7,500</span></div>
+          <div class="price-row"><span class="label">Unit bridge</span><span class="amount">R18,000</span></div>
+          <div class="price-row"><span class="label">Unit bridge</span><span class="amount">R24,000</span></div>
+          <div class="price-row"><span class="label">Unit bridge</span><span class="amount">R30,000</span></div>
+          <div class="price-row"><span class="label">Fibre bridge (per unit)</span><span class="amount">R2,000</span></div>
+          <div class="price-row"><span class="label">3-unit fibre bridge</span><span class="amount">R6,000</span></div>
+          <div class="price-row"><span class="label">4-unit fibre bridge</span><span class="amount">R8,000</span></div>
+        </div>
+
+        <div class="price-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 12a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2m-16 0a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/></svg> Metal bridges</h3>
+          <div class="price-row"><span class="label">3-unit metal bridge</span><span class="amount">R4,500</span></div>
+          <div class="price-row"><span class="label">4-unit metal bridge</span><span class="amount">R6,000</span></div>
+          <div class="price-row"><span class="label">5-unit metal bridge</span><span class="amount">R8,000</span></div>
+          <h3 style="margin-top:22px;"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-4Z"/></svg> Implants</h3>
+          <div class="price-row"><span class="label">Implant (screw)</span><span class="amount">R15,000</span></div>
+          <div class="price-row"><span class="label">Tooth</span><span class="amount">R12,000</span></div>
+        </div>
+
+        <div class="price-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Root canal &amp; general</h3>
+          <div class="price-row"><span class="label">Root canal (back)</span><span class="amount">R6,500</span></div>
+          <div class="price-row"><span class="label">Root canal (front)</span><span class="amount">R5,000</span></div>
+          <div class="price-row"><span class="label">Consultation</span><span class="amount">R600</span></div>
+          <div class="price-row"><span class="label">Scale &amp; polishing</span><span class="amount">R800</span></div>
+          <div class="price-row"><span class="label">Extraction</span><span class="amount">R800</span></div>
+          <div class="price-row"><span class="label">Extraction (12 &amp; under)</span><span class="amount">R600</span></div>
+          <div class="price-row"><span class="label">Filling</span><span class="amount">R800</span></div>
+        </div>
+
+        <div class="price-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/></svg> Other services</h3>
+          <div class="price-row"><span class="label">Gold removal + veneers</span><span class="amount">R1,600</span></div>
+          <div class="price-row"><span class="label">Surgical extraction</span><span class="amount">R5,000</span></div>
+          <div class="price-row"><span class="label">Teeth cleaning</span><span class="amount">R800</span></div>
+          <h3 style="margin-top:22px;"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4M16 3v4M4 9h16M6 9v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9"/></svg> Dentures</h3>
+          <div class="price-row"><span class="label">PD1</span><span class="amount">R2,200</span></div>
+          <div class="price-row"><span class="label">PD2</span><span class="amount">R2,400</span></div>
+          <div class="price-row"><span class="label">PD3</span><span class="amount">R2,600</span></div>
+          <div class="price-row"><span class="label">PD4</span><span class="amount">R2,800</span></div>
+          <div class="price-row"><span class="label">PD5</span><span class="amount">R2,900</span></div>
+          <div class="price-row"><span class="label">PD6</span><span class="amount">R3,100</span></div>
+          <div class="price-row"><span class="label">Full upper</span><span class="amount">R3,600</span></div>
+          <div class="price-row"><span class="label">Full lower</span><span class="amount">R3,600</span></div>
+          <div class="price-row"><span class="label">Full (upper &amp; lower)</span><span class="amount">R6,600</span></div>
+          <div class="price-row"><span class="label">Denture repair</span><span class="amount">R1,300</span></div>
+        </div>
+
+      </div>
+      <p class="price-disclaimer">Prices shown are a general guide and may vary by branch and case complexity. Confirm with your nearest branch before booking.</p>
+    </div>
+  </section>
+
+  <!-- GOLD & GRILLZ -->
+  <section class="grillz-band" id="grillz">
+    <div class="wrap grillz-grid">
+      <div class="grillz-photo">
+        <img src="assets/grillz.webp" alt="Examples of gold and silver tooth caps and grillz fitted by Phologo Dental Services">
+      </div>
+      <div class="grillz-copy">
+        <p class="eyebrow on-dark">A little extra sparkle</p>
+        <h2>Gold &amp; grillz.</h2>
+        <p>Beyond everyday dentistry, we also fit gold and silver tooth caps &mdash; a cosmetic touch that's popular across our branches.</p>
+        <div class="grillz-price-list">
+          <div class="grillz-price-row"><span>Gold tooth</span><span class="amount">R700</span></div>
+          <div class="grillz-price-row"><span>Silver tooth</span><span class="amount">R750</span></div>
+          <div class="grillz-price-row"><span>Star tooth</span><span class="amount">R1,100</span></div>
+          <div class="grillz-price-row"><span>Star with diamonds</span><span class="amount">R1,200</span></div>
+        </div>
+        <a href="https://wa.me/27823900130" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Ask about gold &amp; grillz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section class="branches" id="branches">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Find us</p>
+        <h2>13 branches across 3 provinces.</h2>
+        <p>Pick a province to see your nearest branch. Walk-ins welcome everywhere.</p>
+      </div>
+
+      <div class="province-tabs" role="tablist" aria-label="Filter branches by province">
+        <button class="province-tab active" data-province="gauteng" role="tab" aria-selected="true">Gauteng</button>
+        <button class="province-tab" data-province="limpopo" role="tab" aria-selected="false">Limpopo</button>
+        <button class="province-tab" data-province="mpumalanga" role="tab" aria-selected="false">Mpumalanga</button>
+      </div>
+
+      <div class="branch-panel active" id="panel-gauteng">
+        <div class="branch-card">
+          <h4>Pretoria CBD</h4>
+          <p>386 Francis Baard Street (next to Louis Pasteur Hospital)</p>
+          <a href="https://wa.me/27823900130" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2z"/></svg> WhatsApp branch</a>
+        </div>
+        <div class="branch-card">
+          <h4>Mahube, Mamelodi</h4>
+          <p>Mahube Phase 5 (next to BP Garage)</p>
+          <a href="https://wa.me/27823900130" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2z"/></svg> WhatsApp branch</a>
+        </div>
+        <div class="branch-card">
+          <h4>Silverton Mall</h4>
+          <p>Inside Silverton Mall (next to liquor store)</p>
+          <a href="https://wa.me/27823900130" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2z"/></svg> WhatsApp branch</a>
+        </div>
+        <div class="branch-card">
+          <h4>Soweto Bara</h4>
+          <p>Black Chain Centre, Cnr Patrick St &amp; Chris Hani Rd</p>
+          <a href="https://wa.me/27823900130" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2z"/></svg> WhatsApp branch</a>
+        </div>
+      </div>
+
+      <div class="branch-panel" id="panel-limpopo">
+        <div class="branch-card">
+          <h4>Polokwane CBD</h4>
+          <p>84 Church &amp; Devenish (opposite PnP)</p>
+          <a href="tel:+27762167496"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 076 216 7496</a>
+        </div>
+        <div class="branch-card">
+          <h4>Jane Furse</h4>
+          <p>Jane Furse Crossing, Schoonoord Road</p>
+          <a href="tel:+27796555991"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 079 655 5991</a>
+        </div>
+        <div class="branch-card">
+          <h4>Giyani</h4>
+          <p>Shamavunga Medical Center, Dr Dombo Surgical Masingita Complex</p>
+          <a href="tel:+27716570385"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 071 657 0385</a>
+        </div>
+      </div>
+
+      <div class="branch-panel" id="panel-mpumalanga">
+        <div class="branch-card">
+          <h4>Nelspruit</h4>
+          <p>Nelspruit Plaza (next to FNB ATM)</p>
+          <a href="tel:+27766413875"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 076 641 3875</a>
+        </div>
+        <div class="branch-card">
+          <h4>Hazyview</h4>
+          <p>Diakai Centre (next to police station)</p>
+          <a href="tel:+27731659221"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 073 165 9221</a>
+        </div>
+        <div class="branch-card">
+          <h4>Whiteriver</h4>
+          <p>Whiteriver Medical Centre (next to Magic World)</p>
+          <a href="tel:+27723346207"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 072 334 6207</a>
+        </div>
+        <div class="branch-card">
+          <h4>Elukwatini</h4>
+          <p>Med Centre 777B Nhlazatshe</p>
+          <span style="font-family:var(--mono); font-size:13px; color:var(--ink-soft);">076 521 666 <em>(number as listed &mdash; please confirm)</em></span>
+        </div>
+        <div class="branch-card">
+          <h4>Tonga</h4>
+          <p>No. 1 Hospital Road (next to taxi rank)</p>
+          <a href="tel:+27790505455"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 079 050 5455</a>
+        </div>
+        <div class="branch-card">
+          <h4>Newcastle</h4>
+          <p>Shop 16B, Taxi City Spar</p>
+          <a href="tel:+27788214240"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 078 821 4240</a>
+        </div>
+        <div class="branch-card">
+          <h4>Witbank</h4>
+          <p>Lewis Nr 2 (close to Boxer Shop)</p>
+          <a href="tel:+27780787231"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 078 078 7231</a>
+        </div>
+        <div class="branch-card">
+          <h4>Ermelo</h4>
+          <p>27 Oorsteritten (next to Best Health Clinic)</p>
+          <a href="tel:+27659608825"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> 065 960 8825</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow on-dark center">Ready when you are</p>
+      <h2>Message us on WhatsApp &mdash; we usually reply the same day.</h2>
+      <p>Same number for calls and WhatsApp, all 13 branches: <strong style="color:var(--gold-bright);">082 390 0130</strong></p>
+      <div class="cta-actions">
+        <a href="https://wa.me/27823900130" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="tel:+27823900130" class="btn btn-ghost on-dark">Call us</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/logo.png" alt="Phologo Dental Services logo">
+          <span class="brand-word"><b>Phologo</b><span>DENTAL SERVICES</span></span>
+        </a>
+        <p>Healthy smiles, trusted care. Affordable dentistry across Gauteng, Limpopo and Mpumalanga.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/people/Phologo/100064145770268/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 8h-2a2 2 0 0 0-2 2v3H9v3h2v6h3v-6h2.4l.6-3H14v-2a1 1 0 0 1 1-1h2V8Z"/></svg></a>
+          <a href="https://www.instagram.com/smile_by_ramatlotlo" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Crowns &amp; bridges</a></li>
+          <li><a href="#services">Implants</a></li>
+          <li><a href="#services">Root canal</a></li>
+          <li><a href="#services">Dentures</a></li>
+          <li><a href="#grillz">Gold &amp; grillz</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="#pricing">Price list</a></li>
+          <li><a href="#branches">Our branches</a></li>
+          <li><a href="https://wa.me/27823900130" target="_blank" rel="noopener">WhatsApp us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+27823900130">082 390 0130</a></li>
+          <li>Call or WhatsApp</li>
+          <li>13 branches nationwide</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Phologo Dental Services. All rights reserved.</p>
+      <p>Healthy Smiles. Trusted Care.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta-bar" role="region" aria-label="Quick actions">
+  <a href="tel:+27823900130" class="btn btn-ghost" style="border-color:rgba(255,255,255,0.5); color:#fff;">Call now</a>
+  <a href="https://wa.me/27823900130" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
+</div>
+
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile drawer
+  var drawer = document.getElementById('drawer');
+  var openBtn = document.getElementById('menuOpen');
+  var closeBtn = document.getElementById('menuClose');
+  function openDrawer(){ drawer.classList.add('open'); openBtn.setAttribute('aria-expanded','true'); }
+  function closeDrawer(){ drawer.classList.remove('open'); openBtn.setAttribute('aria-expanded','false'); }
+  openBtn.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeDrawer); });
+
+  // Province tabs
+  var tabs = document.querySelectorAll('.province-tab');
+  var panels = document.querySelectorAll('.branch-panel');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var province = tab.getAttribute('data-province');
+      tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      document.getElementById('panel-' + province).classList.add('active');
+    });
+  });
+
+</script>
+</body>
+</html>
